@@ -1,0 +1,33 @@
+version: "3.8"
+services:
+  alpine-legacy:
+    image: deathwalker66/alpine-legacy
+    container_name: DEV.Alpine-Legacy
+    hostname: dev-alpine-legacy  # Buena práctica añadir hostname
+    volumes:
+      - type: bind
+        source: /mnt/Dock/Com
+        target: /COM
+      - type: bind
+        source: ./SCP
+        target: /SCP
+      - type: bind
+        source: ./LOG
+        target: /var/log
+    ports:
+      - target: 22
+        published: 30023
+        protocol: tcp
+        mode: host  # Mejor rendimiento para SSH
+    networks:
+      - catnet
+    env_file: 
+      - .env
+    restart: unless-stopped  # Buena práctica para servicios
+    security_opt:
+      - no-new-privileges:true  # Mejor seguridad
+
+networks:
+  catnet:
+    name: catnet  # Definición explícita
+    external: true  # La red ya existe externamente
